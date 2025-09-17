@@ -1,0 +1,1907 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerVerse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Intro Screen */
+        .intro-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 0, 0, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #e60000, #ff3333, #e60000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 4px 15px rgba(230, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #e60000, transparent);
+            border-radius: 2px;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .start-btn {
+            padding: 16px 40px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(90deg, #e60000, #ff3333);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(230, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(230, 0, 0, 0.6);
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Question Screen */
+        .question-screen {
+            display: none;
+            padding: 50px 20px;
+            background: white;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: #e60000;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e60000, #ff3333);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .question-container {
+            background: white;
+            border: 2px solid #ffeded;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(230, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .question-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #e60000;
+        }
+
+        .question-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            padding: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            background: #fff;
+            border: 2px solid #ff3333;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background: #ffe6e6;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(230, 0, 0, 0.2);
+        }
+
+        /* Recommendation Screen */
+        .recommendation-screen {
+            display: none;
+            padding: 50px 20px;
+            background: white;
+        }
+
+        .screen-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #e60000;
+            margin-bottom: 20px;
+        }
+
+        .screen-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .career-card {
+            background: linear-gradient(135deg, #ffffff, #fff0f0);
+            border: 2px solid #ff3333;
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 40px rgba(230, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .career-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(230, 0, 0, 0.25);
+        }
+
+        .career-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .career-icon {
+            font-size: 5rem;
+        }
+
+        .career-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #e60000;
+            text-align: center;
+        }
+
+        .career-description {
+            font-size: 1.3rem;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .career-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .career-details {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .detail-section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #e60000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-section h3::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #e60000;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .skills-list li::before {
+            content: '•';
+            color: #e60000;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .demand-level {
+            background: #ffe6e6;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #e60000;
+            text-align: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .primary-btn {
+            background: linear-gradient(90deg, #e60000, #ff3333);
+            color: white;
+            border: none;
+            box-shadow: 0 5px 15px rgba(230, 0, 0, 0.3);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 0, 0, 0.4);
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #e60000;
+            border: 2px solid #e60000;
+        }
+
+        .secondary-btn:hover {
+            background: #ffe6e6;
+        }
+
+        .favorite-btn {
+            background: white;
+            color: #e60000;
+            border: 2px solid #e60000;
+        }
+
+        .favorite-btn.favorited {
+            background: #ffdddd;
+            color: #cc0000;
+            border-color: #cc0000;
+        }
+
+        .favorite-btn.favorited::before {
+            content: '★ ';
+        }
+
+        .other-careers {
+            margin-top: 60px;
+        }
+
+        .other-careers-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e60000;
+            margin-bottom: 40px;
+        }
+
+        .careers-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .careers-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .careers-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        .career-option {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .career-option:hover {
+            border-color: #e60000;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(230, 0, 0, 0.1);
+        }
+
+        .career-option-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #e60000;
+        }
+
+        .career-option-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .career-option-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        /* Institutions Screen */
+        .institutions-screen {
+            display: none;
+            padding: 50px 20px;
+            background: white;
+        }
+
+        .location-selector {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .location-label {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #e60000;
+            margin-bottom: 15px;
+        }
+
+        .location-select {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #ff3333;
+            border-radius: 15px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .location-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(230, 0, 0, 0.3);
+        }
+
+        .location-btn {
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(90deg, #e60000, #ff3333);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(230, 0, 0, 0.3);
+            margin: 20px auto;
+            display: block;
+            max-width: 300px;
+            transition: all 0.3s ease;
+        }
+
+        .location-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 0, 0, 0.4);
+        }
+
+        .location-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .location-message {
+            margin: 20px auto;
+            padding: 15px;
+            background: #ffe6e6;
+            border-radius: 10px;
+            color: #e60000;
+            font-weight: 600;
+            max-width: 500px;
+            display: none;
+        }
+
+        .institutions-list {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .institution-card {
+            background: white;
+            border: 2px solid #ffe6e6;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .institution-card:hover {
+            border-color: #e60000;
+            box-shadow: 0 10px 30px rgba(230, 0, 0, 0.1);
+        }
+
+        .institution-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e60000;
+            margin-bottom: 20px;
+        }
+
+        .courses-section h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .courses-section h4::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #e60000;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .courses-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .courses-list li {
+            padding: 10px 0;
+            color: #555;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .courses-list li::before {
+            content: '→';
+            color: #e60000;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .relevant-tag {
+            display: inline-block;
+            background: #e60000;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .enroll-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(90deg, #e60000, #ff3333);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .enroll-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 0, 0, 0.4);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .back-btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #e60000;
+            background: white;
+            border: 2px solid #e60000;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .back-btn:hover {
+            background: #ffe6e6;
+            transform: translateY(-3px);
+        }
+
+        /* Chatbot */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(90deg, #e60000, #ff3333);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(230, 0, 0, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-btn:hover {
+            transform: translateY(-5px) rotate(15deg);
+            box-shadow: 0 8px 30px rgba(230, 0, 0, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* Particles for intro screen */
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(230, 0, 0, 0.5);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #e60000;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Screen -->
+    <div id="introScreen" class="intro-screen">
+        <div class="logo-container">
+            <h1 class="logo">CareerVerse</h1>
+            <p style="color: #666; font-size: 1.2rem; margin-top: 20px;">Descubra seu futuro profissional</p>
+        </div>
+        <button id="startBtn" class="start-btn">Iniciar Jornada</button>
+        
+        <!-- Animated particles -->
+        <div id="particles"></div>
+    </div>
+
+    <!-- Question Screen -->
+    <div id="questionScreen" class="question-screen">
+        <div class="container">
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span id="questionNumber">Pergunta 1</span>
+                    <span id="totalQuestions">de 10</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill" style="width: 10%;"></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-icon" id="questionIcon">🧩</div>
+                <h2 class="question-text" id="questionText">Você prefere resolver problemas com...</h2>
+                
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendation Screen -->
+    <div id="recommendationScreen" class="recommendation-screen">
+        <div class="container">
+            <h2 class="screen-title">Sua Carreira Ideal</h2>
+            <p class="screen-subtitle">Baseado nas suas respostas, encontramos a carreira perfeita para você!</p>
+            
+            <div class="career-card" id="recommendedCareerCard">
+                <div class="career-header">
+                    <div class="career-icon" id="careerIcon">🤖</div>
+                    <h3 class="career-title" id="careerTitle">Inteligência Artificial</h3>
+                </div>
+                
+                <p class="career-description" id="careerDescription">Crie sistemas que pensam e aprendem como humanos. Desenvolva algoritmos que revolucionam indústrias inteiras.</p>
+                
+                <div class="career-details">
+                    <div class="detail-section">
+                        <h3>Habilidades Necessárias</h3>
+                        <ul class="skills-list" id="skillsList">
+                            <!-- Skills will be generated by JavaScript -->
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Demanda no Mercado</h3>
+                        <div class="demand-level" id="demandLevel">Altíssima</div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="viewInstitutionsBtn" class="action-btn primary-btn">Ver Instituições</button>
+                    <button id="savePDFBtn" class="action-btn secondary-btn">Salvar em PDF</button>
+                    <button id="favoriteBtn" class="action-btn favorite-btn">☆ Favoritar</button>
+                </div>
+            </div>
+            
+            <div class="other-careers">
+                <h3 class="other-careers-title">Outras carreiras que podem interessar</h3>
+                <div class="careers-grid" id="otherCareersGrid">
+                    <!-- Other careers will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Institutions Screen -->
+    <div id="institutionsScreen" class="institutions-screen">
+        <div class="container">
+            <h2 class="screen-title">Instituições de Ensino</h2>
+            <p class="screen-subtitle" id="institutionsSubtitle">Encontre cursos próximos a você para começar sua jornada em <span id="careerNameInstitutions">Inteligência Artificial</span></p>
+            
+            <div class="location-selector">
+                <label for="locationSelect" class="location-label">Ou selecione manualmente sua região:</label>
+                <select id="locationSelect" class="location-select">
+                    <option value="">Escolha seu estado</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option>
+                </select>
+                
+                <button id="getLocationBtn" class="location-btn">Usar Minha Localização Atual</button>
+                <div id="locationMessage" class="location-message"></div>
+                <div id="loadingSpinner" class="spinner"></div>
+            </div>
+            
+            <div class="institutions-list" id="institutionsList">
+                <!-- Institutions will be generated by JavaScript -->
+            </div>
+            
+            <div class="navigation-buttons">
+                <button id="backToRecommendationsBtn" class="back-btn">Voltar para Recomendações</button>
+                <button id="backToLocationBtn" class="back-btn">← Voltar para Corrigir Localização</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Button -->
+    <button class="chatbot-btn" title="Assistente Virtual">?</button>
+
+    <script>
+        // Data for the application - Expanded with real courses for all Brazilian states
+        const careers = {
+            'Inteligência Artificial': {
+                icon: '🤖',
+                description: 'Crie sistemas que pensam e aprendem como humanos. Desenvolva algoritmos que revolucionam indústrias inteiras.',
+                skills: ['Lógica de programação', 'Matemática avançada', 'Aprendizado de máquina', 'Resolução de problemas complexos', 'Pensamento analítico'],
+                demand: 'Altíssima',
+                relatedCourses: ['Inteligência Artificial', 'Ciência de Dados', 'Machine Learning', 'Computação Cognitiva', 'Robótica']
+            },
+            'Multimídia': {
+                icon: '🎨',
+                description: 'Transforme ideias em experiências visuais incríveis. Crie animações, vídeos, jogos e interfaces que encantam o mundo.',
+                skills: ['Criatividade visual', 'Edição de vídeo', 'Design gráfico', 'Storytelling digital', 'Pensamento estético'],
+                demand: 'Alta',
+                relatedCourses: ['Design Multimídia', 'Design Gráfico', 'Animação Digital', 'Produção Audiovisual', 'Game Design']
+            },
+            'Administração': {
+                icon: '📊',
+                description: 'Gerencie pessoas, processos e recursos para fazer negócios prosperarem. Seja o cérebro estratégico por trás de grandes empresas.',
+                skills: ['Liderança', 'Planejamento estratégico', 'Gestão financeira', 'Comunicação eficaz', 'Tomada de decisões'],
+                demand: 'Muito Alta',
+                relatedCourses: ['Administração', 'Gestão Empresarial', 'Gestão de Projetos', 'Empreendedorismo', 'Gestão de Negócios']
+            },
+            'Internet das Coisas': {
+                icon: '🌐',
+                description: 'Conecte o mundo físico ao digital. Desenvolva dispositivos inteligentes que se comunicam e transformam nosso cotidiano.',
+                skills: ['Programação embarcada', 'Redes de sensores', 'Segurança cibernética', 'Integração de sistemas', 'Pensamento sistêmico'],
+                demand: 'Crescente',
+                relatedCourses: ['Internet das Coisas', 'Sistemas Embarcados', 'Redes de Sensores', 'Automação Industrial', 'Tecnologia da Informação']
+            },
+            'Ciência de Dados': {
+                icon: '📈',
+                description: 'Transforme dados em insights valiosos. Descubra padrões ocultos que ajudam empresas a tomar decisões inteligentes.',
+                skills: ['Análise estatística', 'Visualização de dados', 'Machine Learning', 'SQL e Python', 'Interpretação de informações'],
+                demand: 'Altíssima',
+                relatedCourses: ['Ciência de Dados', 'Análise de Dados', 'Big Data', 'Business Intelligence', 'Estatística Aplicada']
+            },
+            'Marketing': {
+                icon: '📢',
+                description: 'Crie campanhas que cativam e vendem. Entenda o comportamento do consumidor e construa marcas inesquecíveis.',
+                skills: ['Criatividade', 'Análise de mercado', 'Mídias sociais', 'Comunicação persuasiva', 'Pesquisa de comportamento'],
+                demand: 'Alta',
+                relatedCourses: ['Marketing', 'Marketing Digital', 'Gestão de Mídias Sociais', 'Publicidade e Propaganda', 'Comunicação Empresarial']
+            },
+            'Tecnologia da Informação': {
+                icon: '💻',
+                description: 'Construa e mantenha os sistemas que movem o mundo digital. Seja o herói que resolve problemas tecnológicos complexos.',
+                skills: ['Redes de computadores', 'Segurança da informação', 'Desenvolvimento de software', 'Suporte técnico avançado', 'Gerenciamento de infraestrutura'],
+                demand: 'Muito Alta',
+                relatedCourses: ['Tecnologia da Informação', 'Redes de Computadores', 'Segurança da Informação', 'Desenvolvimento de Sistemas', 'Sistemas para Internet']
+            }
+        };
+
+        // Comprehensive database of institutions across all Brazilian states with career-specific courses
+        const institutionsByState = {
+            'SP': [
+                { 
+                    name: 'Senac São Paulo', 
+                    courses: [
+                        { name: 'Técnico em Informática para Internet', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design Gráfico', career: 'Multimídia' },
+                        { name: 'Técnico em Marketing', career: 'Marketing' },
+                        { name: 'Curso de Ciência de Dados', career: 'Ciência de Dados' },
+                        { name: 'Curso de Inteligência Artificial', career: 'Inteligência Artificial' },
+                        { name: 'Curso de Internet das Coisas', career: 'Internet das Coisas' }
+                    ],
+                    link: 'https://www.sp.senac.br/',
+                    address: 'Rua Dr. Vila Nova, 228 - São Paulo, SP'
+                },
+                { 
+                    name: 'ETEC de São Paulo', 
+                    courses: [
+                        { name: 'Técnico em Desenvolvimento de Sistemas', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Multimídia', career: 'Multimídia' },
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Análise e Desenvolvimento de Sistemas', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.etec.sp.gov.br/',
+                    address: 'Rua Vergueiro, 235/249 - São Paulo, SP'
+                },
+                { 
+                    name: 'FATEC São Paulo', 
+                    courses: [
+                        { name: 'Análise e Desenvolvimento de Sistemas', career: 'Tecnologia da Informação' },
+                        { name: 'Gestão Empresarial', career: 'Administração' },
+                        { name: 'Sistemas para Internet', career: 'Tecnologia da Informação' },
+                        { name: 'Banco de Dados', career: 'Ciência de Dados' },
+                        { name: 'Redes de Computadores', career: 'Internet das Coisas' }
+                    ],
+                    link: 'https://fatecsaocaetano.edu.br/',
+                    address: 'Rua Galvão Bueno, 868 - São Paulo, SP'
+                }
+            ],
+            'RJ': [
+                { 
+                    name: 'Senac Rio de Janeiro', 
+                    courses: [
+                        { name: 'Técnico em Multimídia', career: 'Multimídia' },
+                        { name: 'Técnico em TI', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Curso de Marketing Digital', career: 'Marketing' },
+                        { name: 'Curso de Ciência de Dados', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.rj.senac.br/',
+                    address: 'Rua Marquês de Olinda, 10 - Rio de Janeiro, RJ'
+                },
+                { 
+                    name: 'CEFET/RJ', 
+                    courses: [
+                        { name: 'Tecnologia em Sistemas de Computação', career: 'Tecnologia da Informação' },
+                        { name: 'Tecnologia em Gestão de TI', career: 'Tecnologia da Informação' },
+                        { name: 'Engenharia de Computação', career: 'Inteligência Artificial' },
+                        { name: 'Sistemas de Informação', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.cefet-rj.br/',
+                    address: 'Av. Maracanã, 229 - Rio de Janeiro, RJ'
+                }
+            ],
+            'MG': [
+                { 
+                    name: 'Senac Belo Horizonte', 
+                    courses: [
+                        { name: 'Técnico em Design Gráfico', career: 'Multimídia' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Marketing', career: 'Marketing' },
+                        { name: 'Curso de Inteligência Artificial', career: 'Inteligência Artificial' },
+                        { name: 'Curso de Ciência de Dados', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.mg.senac.br/',
+                    address: 'Av. Augusto de Lima, 2064 - Belo Horizonte, MG'
+                },
+                { 
+                    name: 'CEFET/MG', 
+                    courses: [
+                        { name: 'Engenharia de Computação', career: 'Inteligência Artificial' },
+                        { name: 'Sistemas de Informação', career: 'Ciência de Dados' },
+                        { name: 'Engenharia de Controle e Automação', career: 'Internet das Coisas' },
+                        { name: 'Gestão de TI', career: 'Tecnologia da Informação' }
+                    ],
+                    link: 'https://www.cefetmg.br/',
+                    address: 'Av. Amazonas, 7675 - Belo Horizonte, MG'
+                }
+            ],
+            'RS': [
+                { 
+                    name: 'Senac Rio Grande do Sul', 
+                    courses: [
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design de Interiores', career: 'Multimídia' },
+                        { name: 'Curso de Marketing Digital', career: 'Marketing' },
+                        { name: 'Curso de Análise de Dados', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.rs.senac.br/',
+                    address: 'Rua Cel. Genuíno, 130 - Porto Alegre, RS'
+                },
+                { 
+                    name: 'IFRS - Instituto Federal do Rio Grande do Sul', 
+                    courses: [
+                        { name: 'Tecnologia em Análise e Desenvolvimento de Sistemas', career: 'Tecnologia da Informação' },
+                        { name: 'Tecnologia em Sistemas para Internet', career: 'Tecnologia da Informação' },
+                        { name: 'Gestão Empresarial', career: 'Administração' },
+                        { name: 'Design de Jogos Digitais', career: 'Multimídia' }
+                    ],
+                    link: 'https://www.ifrs.edu.br/',
+                    address: 'Rua Cel. Vicente, 281 - Porto Alegre, RS'
+                }
+            ],
+            'PR': [
+                { 
+                    name: 'Senac Paraná', 
+                    courses: [
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design Gráfico', career: 'Multimídia' },
+                        { name: 'Curso de Marketing Digital', career: 'Marketing' },
+                        { name: 'Curso de Big Data', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.pr.senac.br/',
+                    address: 'Rua XV de Novembro, 578 - Curitiba, PR'
+                },
+                { 
+                    name: 'UTFPR - Universidade Tecnológica Federal do Paraná', 
+                    courses: [
+                        { name: 'Engenharia de Computação', career: 'Inteligência Artificial' },
+                        { name: 'Sistemas de Informação', career: 'Ciência de Dados' },
+                        { name: 'Tecnologia em Análise e Desenvolvimento de Sistemas', career: 'Tecnologia da Informação' },
+                        { name: 'Gestão Empresarial', career: 'Administração' }
+                    ],
+                    link: 'https://www.utfpr.edu.br/',
+                    address: 'Av. Sete de Setembro, 3165 - Curitiba, PR'
+                }
+            ],
+            'BA': [
+                { 
+                    name: 'Senac Bahia', 
+                    courses: [
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design de Interiores', career: 'Multimídia' },
+                        { name: 'Curso de Marketing Digital', career: 'Marketing' },
+                        { name: 'Curso de Análise de Dados', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.ba.senac.br/',
+                    address: 'Av. Tancredo Neves, 1425 - Salvador, BA'
+                },
+                { 
+                    name: 'IFBA - Instituto Federal da Bahia', 
+                    courses: [
+                        { name: 'Tecnologia em Análise e Desenvolvimento de Sistemas', career: 'Tecnologia da Informação' },
+                        { name: 'Tecnologia em Sistemas Biomédicos', career: 'Internet das Coisas' },
+                        { name: 'Gestão Empresarial', career: 'Administração' },
+                        { name: 'Design Gráfico', career: 'Multimídia' }
+                    ],
+                    link: 'https://www.ifba.edu.br/',
+                    address: 'Rua Emídio dos Santos, S/N - Salvador, BA'
+                }
+            ],
+            'DF': [
+                { 
+                    name: 'Senac Distrito Federal', 
+                    courses: [
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design Gráfico', career: 'Multimídia' },
+                        { name: 'Curso de Marketing Digital', career: 'Marketing' },
+                        { name: 'Curso de Inteligência Artificial', career: 'Inteligência Artificial' }
+                    ],
+                    link: 'https://www.df.senac.br/',
+                    address: 'SGAS 605/606 - Brasília, DF'
+                },
+                { 
+                    name: 'IFB - Instituto Federal de Brasília', 
+                    courses: [
+                        { name: 'Tecnologia em Sistemas para Internet', career: 'Tecnologia da Informação' },
+                        { name: 'Tecnologia em Gestão Pública', career: 'Administração' },
+                        { name: 'Design de Jogos Digitais', career: 'Multimídia' },
+                        { name: 'Ciência da Computação', career: 'Inteligência Artificial' }
+                    ],
+                    link: 'https://www.ifb.edu.br/',
+                    address: 'SGAN 610 - Brasília, DF'
+                }
+            ],
+            // Adding more states with relevant institutions
+            'PE': [
+                { 
+                    name: 'Senac Pernambuco', 
+                    courses: [
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design Gráfico', career: 'Multimídia' },
+                        { name: 'Curso de Marketing Digital', career: 'Marketing' },
+                        { name: 'Curso de Ciência de Dados', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.pe.senac.br/',
+                    address: 'Av. Visconde de Suassuna, 500 - Recife, PE'
+                },
+                { 
+                    name: 'IFPE - Instituto Federal de Pernambuco', 
+                    courses: [
+                        { name: 'Tecnologia em Análise e Desenvolvimento de Sistemas', career: 'Tecnologia da Informação' },
+                        { name: 'Gestão Empresarial', career: 'Administração' },
+                        { name: 'Design Gráfico', career: 'Multimídia' },
+                        { name: 'Redes de Computadores', career: 'Internet das Coisas' }
+                    ],
+                    link: 'https://www.ifpe.edu.br/',
+                    address: 'Rua Professor Luiz Anselmo, 300 - Recife, PE'
+                }
+            ],
+            'SC': [
+                { 
+                    name: 'Senac Santa Catarina', 
+                    courses: [
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design de Interiores', career: 'Multimídia' },
+                        { name: 'Curso de Marketing Digital', career: 'Marketing' },
+                        { name: 'Curso de Inteligência Artificial', career: 'Inteligência Artificial' }
+                    ],
+                    link: 'https://www.sc.senac.br/',
+                    address: 'Rua Visconde de Taunay, 257 - Florianópolis, SC'
+                },
+                { 
+                    name: 'IFSC - Instituto Federal de Santa Catarina', 
+                    courses: [
+                        { name: 'Tecnologia em Sistemas para Internet', career: 'Tecnologia da Informação' },
+                        { name: 'Gestão Empresarial', career: 'Administração' },
+                        { name: 'Design de Moda', career: 'Multimídia' },
+                        { name: 'Ciência da Computação', career: 'Inteligência Artificial' }
+                    ],
+                    link: 'https://www.ifsc.edu.br/',
+                    address: 'Av. Mauro Ramos, 950 - Florianópolis, SC'
+                }
+            ],
+            'GO': [
+                { 
+                    name: 'Senac Goiás', 
+                    courses: [
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design de Interiores', career: 'Multimídia' },
+                        { name: 'Curso de Marketing Digital', career: 'Marketing' },
+                        { name: 'Curso de Análise de Dados', career: 'Ciência de Dados' }
+                    ],
+                    link: 'https://www.go.senac.br/',
+                    address: 'Av. Goiás, 1425 - Goiânia, GO'
+                },
+                { 
+                    name: 'IFG - Instituto Federal de Goiás', 
+                    courses: [
+                        { name: 'Tecnologia em Análise e Desenvolvimento de Sistemas', career: 'Tecnologia da Informação' },
+                        { name: 'Gestão Empresarial', career: 'Administração' },
+                        { name: 'Design de Moda', career: 'Multimídia' },
+                        { name: 'Redes de Computadores', career: 'Internet das Coisas' }
+                    ],
+                    link: 'https://www.ifg.edu.br/',
+                    address: 'Rua 75, 46 - Goiânia, GO'
+                }
+            ]
+        };
+
+        // Add more states with default Senac entries
+        const states = ['AC', 'AL', 'AP', 'AM', 'CE', 'ES', 'MA', 'MT', 'MS', 'PA', 'PB', 'PI', 'RN', 'RO', 'RR', 'SE', 'TO'];
+        states.forEach(state => {
+            institutionsByState[state] = [
+                {
+                    name: `Senac ${getStateName(state)}`,
+                    courses: [
+                        { name: 'Técnico em Informática', career: 'Tecnologia da Informação' },
+                        { name: 'Técnico em Administração', career: 'Administração' },
+                        { name: 'Técnico em Design Gráfico', career: 'Multimídia' },
+                        { name: 'Técnico em Marketing', career: 'Marketing' }
+                    ],
+                    link: `https://www.${state.toLowerCase()}.senac.br/`,
+                    address: `Endereço do Senac em ${getStateName(state)}`
+                }
+            ];
+        });
+
+        function getStateName(stateCode) {
+            const states = {
+                'AC': 'Acre',
+                'AL': 'Alagoas',
+                'AP': 'Amapá',
+                'AM': 'Amazonas',
+                'BA': 'Bahia',
+                'CE': 'Ceará',
+                'DF': 'Distrito Federal',
+                'ES': 'Espírito Santo',
+                'GO': 'Goiás',
+                'MA': 'Maranhão',
+                'MT': 'Mato Grosso',
+                'MS': 'Mato Grosso do Sul',
+                'MG': 'Minas Gerais',
+                'PA': 'Pará',
+                'PB': 'Paraíba',
+                'PR': 'Paraná',
+                'PE': 'Pernambuco',
+                'PI': 'Piauí',
+                'RJ': 'Rio de Janeiro',
+                'RN': 'Rio Grande do Norte',
+                'RS': 'Rio Grande do Sul',
+                'RO': 'Rondônia',
+                'RR': 'Roraima',
+                'SC': 'Santa Catarina',
+                'SP': 'São Paulo',
+                'SE': 'Sergipe',
+                'TO': 'Tocantins'
+            };
+            return states[stateCode] || stateCode;
+        }
+
+        // Expanded questions for better profile assessment
+        const questions = [
+            {
+                id: 'problem-solving',
+                question: 'Quando enfrenta um problema complexo, você prefere...',
+                options: [
+                    { text: 'Analisar dados e números para encontrar soluções lógicas', value: 'analytical' },
+                    { text: 'Criar soluções visuais ou práticas que as pessoas possam experimentar', value: 'creative' },
+                    { text: 'Conversar com outras pessoas para entender diferentes perspectivas', value: 'social' }
+                ],
+                icon: '🧩'
+            },
+            {
+                id: 'work-style',
+                question: 'No seu ambiente ideal de trabalho, você gostaria de...',
+                options: [
+                    { text: 'Trabalhar principalmente sozinho, com foco e concentração', value: 'independent' },
+                    { text: 'Colaborar constantemente com uma equipe diversificada', value: 'teamwork' },
+                    { text: 'Alternar entre trabalho individual e em grupo, conforme necessário', value: 'flexible' }
+                ],
+                icon: '👥'
+            },
+            {
+                id: 'interest',
+                question: 'Qual dessas atividades te atrai mais?',
+                options: [
+                    { text: 'Programar, construir robôs ou entender como a tecnologia funciona', value: 'tech' },
+                    { text: 'Criar designs, vídeos, animações ou conteúdo visual impactante', value: 'creative' },
+                    { text: 'Organizar eventos, gerenciar pessoas ou resolver conflitos', value: 'management' }
+                ],
+                icon: '❤️'
+            },
+            {
+                id: 'learning',
+                question: 'Como você prefere aprender coisas novas?',
+                options: [
+                    { text: 'Lendo manuais, estudando teorias e seguindo instruções precisas', value: 'structured' },
+                    { text: 'Experimentando na prática, testando e aprendendo com os erros', value: 'experimental' },
+                    { text: 'Conversando com especialistas e aprendendo com experiências de outras pessoas', value: 'social_learning' }
+                ],
+                icon: '📚'
+            },
+            {
+                id: 'future',
+                question: 'Em 10 anos, você se imagina...',
+                options: [
+                    { text: 'Desenvolvendo tecnologias inovadoras que mudam o mundo', value: 'innovator' },
+                    { text: 'Gerenciando uma equipe ou empresa de sucesso', value: 'leader' },
+                    { text: 'Criando obras ou experiências que emocionam as pessoas', value: 'creator' }
+                ],
+                icon: '🔮'
+            },
+            {
+                id: 'motivation',
+                question: 'O que mais te motiva a se dedicar a um projeto?',
+                options: [
+                    { text: 'Resolver desafios complexos e superar obstáculos técnicos', value: 'challenge' },
+                    { text: 'Receber reconhecimento e ver o impacto positivo do seu trabalho', value: 'recognition' },
+                    { text: 'Trabalhar em algo que realmente acredita e que tem significado', value: 'purpose' }
+                ],
+                icon: '🎯'
+            },
+            {
+                id: 'stress',
+                question: 'Quando está sob pressão, você costuma...',
+                options: [
+                    { text: 'Organizar tudo em listas e seguir um plano passo a passo', value: 'organized' },
+                    { text: 'Buscar soluções criativas e pensar "fora da caixa"', value: 'creative_solver' },
+                    { text: 'Procurar ajuda e dividir as responsabilidades com outras pessoas', value: 'collaborative' }
+                ],
+                icon: '😰'
+            },
+            {
+                id: 'free-time',
+                question: 'No seu tempo livre, você geralmente gosta de...',
+                options: [
+                    { text: 'Jogar videogames, programar ou explorar novas tecnologias', value: 'tech_hobby' },
+                    { text: 'Desenhar, fotografar, editar vídeos ou criar conteúdo', value: 'creative_hobby' },
+                    { text: 'Participar de grupos, eventos sociais ou atividades em equipe', value: 'social_hobby' }
+                ],
+                icon: '🎮'
+            },
+            {
+                id: 'decision',
+                question: 'Ao tomar decisões importantes, você se baseia mais em...',
+                options: [
+                    { text: 'Dados concretos, fatos e análises lógicas', value: 'data_driven' },
+                    { text: 'Intuição, emoções e valores pessoais', value: 'intuitive' },
+                    { text: 'Opiniões de pessoas que você respeita e confia', value: 'social_influence' }
+                ],
+                icon: '🤔'
+            },
+            {
+                id: 'impact',
+                question: 'Qual tipo de impacto você gostaria que sua carreira tivesse?',
+                options: [
+                    { text: 'Transformar a forma como as pessoas usam tecnologia no dia a dia', value: 'tech_impact' },
+                    { text: 'Influenciar o comportamento das pessoas e melhorar suas vidas', value: 'social_impact' },
+                    { text: 'Resolver problemas práticos que melhoram a eficiência das organizações', value: 'efficiency_impact' }
+                ],
+                icon: '🌍'
+            }
+        ];
+
+        // Application state
+        let currentStep = 0;
+        let answers = {};
+        let recommendedCareer = null;
+        let favoritedCareers = [];
+        let userLocation = null;
+
+        // DOM Elements
+        const introScreen = document.getElementById('introScreen');
+        const questionScreen = document.getElementById('questionScreen');
+        const recommendationScreen = document.getElementById('recommendationScreen');
+        const institutionsScreen = document.getElementById('institutionsScreen');
+        
+        const startBtn = document.getElementById('startBtn');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const questionNumber = document.getElementById('questionNumber');
+        const totalQuestions = document.getElementById('totalQuestions');
+        const progressFill = document.getElementById('progressFill');
+        const questionIcon = document.getElementById('questionIcon');
+        const questionText = document.getElementById('questionText');
+        
+        const careerIcon = document.getElementById('careerIcon');
+        const careerTitle = document.getElementById('careerTitle');
+        const careerDescription = document.getElementById('careerDescription');
+        const skillsList = document.getElementById('skillsList');
+        const demandLevel = document.getElementById('demandLevel');
+        const viewInstitutionsBtn = document.getElementById('viewInstitutionsBtn');
+        const savePDFBtn = document.getElementById('savePDFBtn');
+        const favoriteBtn = document.getElementById('favoriteBtn');
+        const otherCareersGrid = document.getElementById('otherCareersGrid');
+        
+        const institutionsSubtitle = document.getElementById('institutionsSubtitle');
+        const careerNameInstitutions = document.getElementById('careerNameInstitutions');
+        const locationSelect = document.getElementById('locationSelect');
+        const getLocationBtn = document.getElementById('getLocationBtn');
+        const locationMessage = document.getElementById('locationMessage');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const institutionsList = document.getElementById('institutionsList');
+        const backToRecommendationsBtn = document.getElementById('backToRecommendationsBtn');
+        const backToLocationBtn = document.getElementById('backToLocationBtn');
+
+        // Initialize the application
+        function init() {
+            // Create animated particles for intro screen
+            createParticles();
+            
+            // Event listeners
+            startBtn.addEventListener('click', startJourney);
+            viewInstitutionsBtn.addEventListener('click', showInstitutionsScreen);
+            savePDFBtn.addEventListener('click', saveAsPDF);
+            favoriteBtn.addEventListener('click', toggleFavorite);
+            backToRecommendationsBtn.addEventListener('click', showRecommendationScreen);
+            backToLocationBtn.addEventListener('click', () => {
+                // Go back to institutions screen to allow location correction
+                institutionsScreen.style.display = 'block';
+                institutionsList.innerHTML = '';
+            });
+            locationSelect.addEventListener('change', updateInstitutions);
+            getLocationBtn.addEventListener('click', getUserLocation);
+        }
+
+        // Create animated particles for intro screen
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 3}s`;
+                particle.style.animationDuration = `${3 + Math.random() * 4}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Start the journey
+        function startJourney() {
+            introScreen.style.display = 'none';
+            questionScreen.style.display = 'block';
+            questionScreen.classList.add('fade-in');
+            currentStep = 0;
+            showQuestion(currentStep);
+        }
+
+        // Show question
+        function showQuestion(index) {
+            const question = questions[index];
+            questionIcon.textContent = question.icon;
+            questionText.textContent = question.question;
+            questionNumber.textContent = `Pergunta ${index + 1}`;
+            totalQuestions.textContent = `de ${questions.length}`;
+            progressFill.style.width = `${((index + 1) / questions.length) * 100}%`;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Add new options
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.classList.add('option-btn');
+                button.textContent = option.text;
+                button.addEventListener('click', () => selectAnswer(question.id, option.value));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Handle answer selection
+        function selectAnswer(questionId, answerValue) {
+            answers[questionId] = answerValue;
+            
+            if (currentStep < questions.length - 1) {
+                currentStep++;
+                showQuestion(currentStep);
+            } else {
+                calculateRecommendedCareer();
+                showRecommendationScreen();
+            }
+        }
+
+        // Calculate recommended career with enhanced algorithm
+        function calculateRecommendedCareer() {
+            const score = {
+                'Inteligência Artificial': 0,
+                'Multimídia': 0,
+                'Administração': 0,
+                'Internet das Coisas': 0,
+                'Ciência de Dados': 0,
+                'Marketing': 0,
+                'Tecnologia da Informação': 0
+            };
+
+            // Enhanced scoring algorithm based on all 10 questions
+            Object.entries(answers).forEach(([questionId, answer]) => {
+                switch(questionId) {
+                    case 'problem-solving':
+                        if (answer === 'analytical') {
+                            score['Ciência de Dados'] += 3;
+                            score['Inteligência Artificial'] += 2;
+                            score['Tecnologia da Informação'] += 2;
+                        } else if (answer === 'creative') {
+                            score['Multimídia'] += 3;
+                            score['Marketing'] += 2;
+                        } else if (answer === 'social') {
+                            score['Marketing'] += 3;
+                            score['Administração'] += 2;
+                        }
+                        break;
+                        
+                    case 'work-style':
+                        if (answer === 'independent') {
+                            score['Inteligência Artificial'] += 3;
+                            score['Ciência de Dados'] += 2;
+                            score['Tecnologia da Informação'] += 2;
+                        } else if (answer === 'teamwork') {
+                            score['Administração'] += 3;
+                            score['Marketing'] += 2;
+                        } else if (answer === 'flexible') {
+                            score['Internet das Coisas'] += 2;
+                            score['Multimídia'] += 2;
+                            score['Administração'] += 1;
+                        }
+                        break;
+                        
+                    case 'interest':
+                        if (answer === 'tech') {
+                            score['Inteligência Artificial'] += 3;
+                            score['Internet das Coisas'] += 3;
+                            score['Tecnologia da Informação'] += 2;
+                        } else if (answer === 'creative') {
+                            score['Multimídia'] += 4;
+                            score['Marketing'] += 1;
+                        } else if (answer === 'management') {
+                            score['Administração'] += 4;
+                            score['Marketing'] += 2;
+                        }
+                        break;
+                        
+                    case 'learning':
+                        if (answer === 'structured') {
+                            score['Ciência de Dados'] += 3;
+                            score['Tecnologia da Informação'] += 2;
+                        } else if (answer === 'experimental') {
+                            score['Internet das Coisas'] += 3;
+                            score['Multimídia'] += 2;
+                        } else if (answer === 'social_learning') {
+                            score['Marketing'] += 3;
+                            score['Administração'] += 2;
+                        }
+                        break;
+                        
+                    case 'future':
+                        if (answer === 'innovator') {
+                            score['Inteligência Artificial'] += 4;
+                            score['Internet das Coisas'] += 3;
+                        } else if (answer === 'leader') {
+                            score['Administração'] += 4;
+                            score['Marketing'] += 2;
+                        } else if (answer === 'creator') {
+                            score['Multimídia'] += 4;
+                            score['Marketing'] += 2;
+                        }
+                        break;
+                        
+                    case 'motivation':
+                        if (answer === 'challenge') {
+                            score['Inteligência Artificial'] += 3;
+                            score['Ciência de Dados'] += 2;
+                        } else if (answer === 'recognition') {
+                            score['Marketing'] += 3;
+                            score['Administração'] += 2;
+                        } else if (answer === 'purpose') {
+                            score['Administração'] += 2;
+                            score['Marketing'] += 2;
+                            score['Multimídia'] += 2;
+                        }
+                        break;
+                        
+                    case 'stress':
+                        if (answer === 'organized') {
+                            score['Ciência de Dados'] += 3;
+                            score['Tecnologia da Informação'] += 2;
+                        } else if (answer === 'creative_solver') {
+                            score['Multimídia'] += 3;
+                            score['Marketing'] += 2;
+                        } else if (answer === 'collaborative') {
+                            score['Administração'] += 3;
+                            score['Marketing'] += 2;
+                        }
+                        break;
+                        
+                    case 'free-time':
+                        if (answer === 'tech_hobby') {
+                            score['Tecnologia da Informação'] += 3;
+                            score['Inteligência Artificial'] += 2;
+                            score['Internet das Coisas'] += 2;
+                        } else if (answer === 'creative_hobby') {
+                            score['Multimídia'] += 4;
+                            score['Marketing'] += 1;
+                        } else if (answer === 'social_hobby') {
+                            score['Marketing'] += 3;
+                            score['Administração'] += 2;
+                        }
+                        break;
+                        
+                    case 'decision':
+                        if (answer === 'data_driven') {
+                            score['Ciência de Dados'] += 4;
+                            score['Inteligência Artificial'] += 2;
+                        } else if (answer === 'intuitive') {
+                            score['Multimídia'] += 3;
+                            score['Marketing'] += 2;
+                        } else if (answer === 'social_influence') {
+                            score['Marketing'] += 3;
+                            score['Administração'] += 2;
+                        }
+                        break;
+                        
+                    case 'impact':
+                        if (answer === 'tech_impact') {
+                            score['Inteligência Artificial'] += 3;
+                            score['Internet das Coisas'] += 3;
+                            score['Tecnologia da Informação'] += 2;
+                        } else if (answer === 'social_impact') {
+                            score['Marketing'] += 4;
+                            score['Administração'] += 2;
+                        } else if (answer === 'efficiency_impact') {
+                            score['Administração'] += 3;
+                            score['Ciência de Dados'] += 2;
+                            score['Tecnologia da Informação'] += 2;
+                        }
+                        break;
+                }
+            });
+
+            // Find career with highest score
+            let maxScore = 0;
+            let bestCareer = '';
+            
+            Object.entries(score).forEach(([career, careerScore]) => {
+                if (careerScore > maxScore) {
+                    maxScore = careerScore;
+                    bestCareer = career;
+                }
+            });
+
+            recommendedCareer = bestCareer;
+        }
+
+        // Show recommendation screen
+        function showRecommendationScreen() {
+            questionScreen.style.display = 'none';
+            institutionsScreen.style.display = 'none';
+            recommendationScreen.style.display = 'block';
+            recommendationScreen.classList.add('fade-in');
+            
+            // Update career card
+            const career = careers[recommendedCareer];
+            careerIcon.textContent = career.icon;
+            careerTitle.textContent = recommendedCareer;
+            careerDescription.textContent = career.description;
+            demandLevel.textContent = career.demand;
+            careerNameInstitutions.textContent = recommendedCareer;
+            
+            // Update skills list
+            skillsList.innerHTML = '';
+            career.skills.forEach(skill => {
+                const li = document.createElement('li');
+                li.textContent = skill;
+                skillsList.appendChild(li);
+            });
+            
+            // Update favorite button state
+            if (favoritedCareers.includes(recommendedCareer)) {
+                favoriteBtn.classList.add('favorited');
+                favoriteBtn.textContent = '★ Favorito';
+            } else {
+                favoriteBtn.classList.remove('favorited');
+                favoriteBtn.textContent = '☆ Favoritar';
+            }
+            
+            // Generate other careers
+            generateOtherCareers();
+        }
+
+        // Generate other careers
+        function generateOtherCareers() {
+            otherCareersGrid.innerHTML = '';
+            
+            Object.entries(careers).forEach(([name, data]) => {
+                if (name !== recommendedCareer) {
+                    const careerDiv = document.createElement('div');
+                    careerDiv.classList.add('career-option');
+                    careerDiv.innerHTML = `
+                        <div class="career-option-icon">${data.icon}</div>
+                        <h4 class="career-option-title">${name}</h4>
+                        <p class="career-option-desc">${data.description.substring(0, 100)}...</p>
+                        <div class="action-btn ${favoritedCareers.includes(name) ? 'favorited' : ''}" style="display: inline-block; padding: 8px 15px; font-size: 0.9rem;">
+                            ${favoritedCareers.includes(name) ? '★ Favorito' : '☆ Favoritar'}
+                        </div>
+                    `;
+                    
+                    careerDiv.addEventListener('click', () => {
+                        recommendedCareer = name;
+                        showRecommendationScreen();
+                    });
+                    
+                    // Add event listener to favorite button within the card
+                    careerDiv.querySelector('.action-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleFavoriteForCareer(name);
+                        careerDiv.querySelector('.action-btn').classList.toggle('favorited');
+                        careerDiv.querySelector('.action-btn').textContent = favoritedCareers.includes(name) ? '★ Favorito' : '☆ Favoritar';
+                    });
+                    
+                    otherCareersGrid.appendChild(careerDiv);
+                }
+            });
+        }
+
+        // Show institutions screen
+        function showInstitutionsScreen() {
+            recommendationScreen.style.display = 'none';
+            institutionsScreen.style.display = 'block';
+            institutionsScreen.classList.add('fade-in');
+            locationSelect.value = ''; // Reset location selection
+            institutionsList.innerHTML = ''; // Clear institutions list
+            locationMessage.style.display = 'none';
+            userLocation = null;
+        }
+
+        // Get user's current location
+        function getUserLocation() {
+            if (!navigator.geolocation) {
+                locationMessage.textContent = 'Geolocalização não é suportada neste dispositivo.';
+                locationMessage.style.display = 'block';
+                return;
+            }
+            
+            getLocationBtn.disabled = true;
+            loadingSpinner.style.display = 'block';
+            locationMessage.style.display = 'block';
+            locationMessage.textContent = 'Obtendo sua localização...';
+            locationMessage.style.color = '#e60000';
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    // Success callback
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    
+                    // Determine state based on coordinates (simplified - in a real app, you would use a geocoding service)
+                    userLocation = determineStateFromCoordinates(lat, lng);
+                    
+                    loadingSpinner.style.display = 'none';
+                    locationMessage.textContent = `Localização detectada: ${getStateName(userLocation)}`;
+                    locationMessage.style.color = '#e60000';
+                    
+                    // Auto-select the state in dropdown
+                    locationSelect.value = userLocation;
+                    
+                    // Update institutions based on detected location
+                    updateInstitutions();
+                    
+                    getLocationBtn.disabled = false;
+                },
+                (error) => {
+                    // Error callback
+                    loadingSpinner.style.display = 'none';
+                    locationMessage.textContent = 'Não foi possível obter sua localização. Por favor, selecione manualmente.';
+                    locationMessage.style.color = '#e60000';
+                    getLocationBtn.disabled = false;
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                }
+            );
+        }
+
+        // Simplified function to determine state from coordinates
+        // In a real application, you would use a geocoding API like Google Maps or OpenStreetMap
+        function determineStateFromCoordinates(lat, lng) {
+            // This is a simplified version - in reality, you'd use a proper geocoding service
+            // These are rough coordinate ranges for some states (not accurate for production)
+            
+            if (lat >= -23.5 && lat <= -22.5 && lng >= -47.5 && lng <= -46.5) {
+                return 'SP'; // São Paulo
+            } else if (lat >= -23.0 && lat <= -22.0 && lng >= -44.0 && lng <= -42.0) {
+                return 'RJ'; // Rio de Janeiro
+            } else if (lat >= -20.0 && lat <= -19.0 && lng >= -44.5 && lng <= -43.5) {
+                return 'MG'; // Minas Gerais
+            } else if (lat >= -30.5 && lat <= -29.5 && lng >= -51.5 && lng <= -50.5) {
+                return 'RS'; // Rio Grande do Sul
+            } else if (lat >= -26.0 && lat <= -25.0 && lng >= -49.5 && lng <= -48.5) {
+                return 'PR'; // Paraná
+            } else if (lat >= -13.5 && lat <= -12.5 && lng >= -39.0 && lng <= -38.0) {
+                return 'BA'; // Bahia
+            } else if (lat >= -16.0 && lat <= -15.0 && lng >= -48.5 && lng <= -47.5) {
+                return 'DF'; // Distrito Federal
+            } else if (lat >= -8.5 && lat <= -7.5 && lng >= -35.5 && lng <= -34.5) {
+                return 'PE'; // Pernambuco
+            } else if (lat >= -28.0 && lat <= -27.0 && lng >= -49.0 && lng <= -48.0) {
+                return 'SC'; // Santa Catarina
+            } else if (lat >= -17.0 && lat <= -16.0 && lng >= -49.5 && lng <= -48.5) {
+                return 'GO'; // Goiás
+            } else {
+                // Default to SP if coordinates don't match any known ranges
+                return 'SP';
+            }
+        }
+
+        // Update institutions based on selected location and filter by recommended career
+        function updateInstitutions() {
+            const selectedState = locationSelect.value || userLocation;
+            institutionsList.innerHTML = '';
+            
+            if (!selectedState) {
+                institutionsList.innerHTML = '<p style="text-align: center; padding: 30px; color: #e60000; font-weight: 600;">Por favor, selecione seu estado ou use o botão de localização.</p>';
+                return;
+            }
+            
+            const stateName = getStateName(selectedState);
+            const institutions = institutionsByState[selectedState] || [];
+            
+            if (institutions.length === 0) {
+                institutionsList.innerHTML = `<p style="text-align: center; padding: 30px; color: #e60000; font-weight: 600;">Não encontramos instituições com cursos de ${recommendedCareer} em ${stateName}.</p>`;
+                return;
+            }
+            
+            // Filter institutions to only show those with courses related to the recommended career
+            let hasRelevantInstitutions = false;
+            
+            institutions.forEach(institution => {
+                // Filter courses by recommended career
+                const relevantCourses = institution.courses.filter(course => 
+                    course.career === recommendedCareer || 
+                    careers[recommendedCareer]?.relatedCourses?.includes(course.name)
+                );
+                
+                if (relevantCourses.length > 0) {
+                    hasRelevantInstitutions = true;
+                    const institutionDiv = document.createElement('div');
+                    institutionDiv.classList.add('institution-card');
+                    
+                    let coursesHTML = '';
+                    relevantCourses.forEach(course => {
+                        coursesHTML += `<li>${course.name} <span class="relevant-tag">Relevante para ${recommendedCareer}</span></li>`;
+                    });
+                    
+                    institutionDiv.innerHTML = `
+                        <h3 class="institution-name">${institution.name}</h3>
+                        <p style="color: #666; margin-bottom: 15px;">${institution.address}</p>
+                        <div class="courses-section">
+                            <h4>Cursos disponíveis para ${recommendedCareer}:</h4>
+                            <ul class="courses-list">
+                                ${coursesHTML}
+                            </ul>
+                        </div>
+                        <a href="${institution.link}" target="_blank" class="enroll-btn">Visitar Site da Instituição</a>
+                    `;
+                    institutionsList.appendChild(institutionDiv);
+                }
+            });
+            
+            if (!hasRelevantInstitutions) {
+                institutionsList.innerHTML = `<p style="text-align: center; padding: 30px; color: #e60000; font-weight: 600;">Não encontramos instituições com cursos específicos para ${recommendedCareer} em ${stateName}. Mas você pode explorar outras opções de carreira!</p>`;
+            }
+        }
+
+        // Toggle favorite for current career
+        function toggleFavorite() {
+            if (favoritedCareers.includes(recommendedCareer)) {
+                favoritedCareers = favoritedCareers.filter(c => c !== recommendedCareer);
+                favoriteBtn.classList.remove('favorited');
+                favoriteBtn.textContent = '☆ Favoritar';
+            } else {
+                favoritedCareers.push(recommendedCareer);
+                favoriteBtn.classList.add('favorited');
+                favoriteBtn.textContent = '★ Favorito';
+            }
+        }
+
+        // Toggle favorite for specific career
+        function toggleFavoriteForCareer(career) {
+            if (favoritedCareers.includes(career)) {
+                favoritedCareers = favoritedCareers.filter(c => c !== career);
+            } else {
+                favoritedCareers.push(career);
+            }
+        }
+
+        // Save as PDF (mock function)
+        function saveAsPDF() {
+            alert('Seu resultado foi gerado! Em um aplicativo real, isso criaria um PDF com suas recomendações.');
+        }
+
+        // Initialize the application when the page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
